@@ -393,24 +393,72 @@
 
         /* Footer */
         .footer {
-            text-align: center;
-            padding: 30px 20px;
-            margin-top: 50px;
-            color: var(--text-dim);
-            font-size: 0.85rem;
-            border-top: 1px solid rgba(0, 255, 136, 0.2);
+            margin-top: 60px;
             animation: windowSlideIn 0.6s ease 1.5s both;
         }
 
-        .footer-text {
-            color: var(--text-dim);
+        .footer-window {
+            background: var(--bg-secondary);
+            border: 1px solid var(--accent-neon);
+            box-shadow: 0 0 15px var(--border-glow);
+            position: relative;
+        }
+
+        .footer-bar {
+            background: var(--accent-neon);
+            padding: 6px 15px;
+            color: var(--bg-primary);
+            font-weight: 600;
+            font-size: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: uppercase;
             letter-spacing: 1px;
         }
 
-        .footer-text::before {
-            content: '> ';
+        .footer-bar::before {
+            content: '■';
+            color: var(--accent-cyan);
+            font-size: 0.9rem;
+        }
+
+        .footer-content {
+            padding: 20px 25px;
+            text-align: center;
+            border-left: 3px solid var(--accent-neon);
+        }
+
+        .footer-command {
+            display: inline-block;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            letter-spacing: 1.5px;
+        }
+
+        .footer-command .prompt {
+            color: var(--accent-cyan);
+            font-weight: 600;
+            margin-right: 8px;
+        }
+
+        .footer-command .author {
             color: var(--accent-neon);
-            opacity: 0.5;
+            text-shadow: 0 0 8px var(--accent-neon);
+            font-weight: 600;
+        }
+
+        .footer-divider {
+            margin: 15px auto;
+            width: 200px;
+            height: 1px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                var(--accent-neon) 20%, 
+                var(--accent-neon) 80%, 
+                transparent
+            );
+            opacity: 0.3;
         }
     </style>
 </head>
@@ -498,7 +546,19 @@
         </div>
 
         <div class="footer">
-            <div class="footer-text">Made by Cedric</div>
+            <div class="footer-window">
+                <div class="footer-bar">CREDITS.TXT</div>
+                <div class="footer-content">
+                    <div class="footer-command">
+                        <span class="prompt">$</span>
+                        <span>Made by <span class="author">Cedric</span></span>
+                    </div>
+                    <div class="footer-divider"></div>
+                    <div style="color: var(--text-dim); font-size: 0.75rem; opacity: 0.6;">
+                        [TERMINAL_VERSION: 1.0] [BUILD: 2024]
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
